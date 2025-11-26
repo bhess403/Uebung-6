@@ -1,5 +1,8 @@
 package h3;
 
+import java.lang.reflect.Array;
+import java.util.Arrays;
+
 public class H3_main {
     public static void main(String[] args) {
         int[] a = {3,1,2};
@@ -9,30 +12,26 @@ public class H3_main {
     }
 
 
-    static void bubblesort(int[] a) {
-        for (int i = 0; i < a.length; i++) {
-            for (int j = 0; j < a.length - 1 - i; j++) {
-                if (a[j] > a[j + 1]) {
-                    int temp = a[j];
-                    a[j] = a[j + 1];
-                    a[j + 1] = temp;
-                }
-            }
-        }
-    }
-
     public static boolean compareArraysVal(int[] a, int[] b) {
-        bubblesort(a);
-        bubblesort(b);
-
+        if (a == null || b == null) {
+            return false;
+        }
         if (a.length != b.length) {
             return false;
         }
+
+        int[] aCopy = Arrays.copyOf(a, a.length);
+        int[] bCopy = Arrays.copyOf(b, b.length);
+
+        Arrays.sort(aCopy);
+        Arrays.sort(bCopy);
+
         for (int i = 0; i < a.length; i++) {
-            if (a[i] != b[i]) {
+            if (aCopy[i] != bCopy[i]) {
                 return false;
             }
         }
+
         return true;
     }
 }
